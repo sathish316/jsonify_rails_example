@@ -1,40 +1,29 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'rails', '3.2.3'
+ruby ">= 3.3"
 
-# Bundle edge Rails instead:
-# gem 'rails', :git => 'git://github.com/rails/rails.git'
+gem "rails", "~> 8.1.4"
 
-gem 'sqlite3'
+# Use sqlite3 as the database for Active Record
+gem "sqlite3", ">= 2.1"
 
+# The modern asset pipeline for Rails
+gem "propshaft"
 
-# Gems used only for assets and not required
-# in production environments by default.
-group :assets do
-  gem 'sass-rails',   '~> 3.2.3'
-  gem 'coffee-rails', '~> 3.2.1'
+# Bundle and transpile TypeScript with esbuild (see package.json)
+gem "jsbundling-rails"
 
-  # See https://github.com/sstephenson/execjs#readme for more supported runtimes
-  # gem 'therubyracer', :platform => :ruby
+# Use the Puma web server
+gem "puma", ">= 7.0"
 
-  gem 'uglifier', '>= 1.0.3'
+# Reduces boot times through caching; required in config/boot.rb
+gem "bootsnap", require: false
+
+# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
+gem "tzinfo-data", platforms: %i[ windows jruby ]
+
+gem "scrapify"
+
+group :development, :test do
+  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 end
-
-gem 'jquery-rails'
-
-gem 'scrapify'
-
-# To use ActiveModel has_secure_password
-# gem 'bcrypt-ruby', '~> 3.0.0'
-
-# To use Jbuilder templates for JSON
-# gem 'jbuilder'
-
-# Use unicorn as the app server
-# gem 'unicorn'
-
-# Deploy with Capistrano
-# gem 'capistrano'
-
-# To use debugger
-# gem 'ruby-debug19', :require => 'ruby-debug'
