@@ -106,7 +106,9 @@ while IFS=$'\037' read -r name url ref path include exclude <&3; do
   elif [ "$(git config -f .gitmodules --get "submodule.$sub.url")" != "$url" ]; then
     say "changing the url of $sub to $url"
     git submodule set-url -- "$sub" "$url"
-    git -C "$sub" remote set-url origin "$url" 2>/dev/null || true
+    # Only once the submodule is checked out: before that, git -C would find
+    # this repo instead and change its own origin.
+    if [ -e "$sub/.git" ]; then git -C "$sub" remote set-url origin "$url"; fi
   fi
   # update = none keeps `git clone --recurse-submodules` and other recursive
   # updates out of the skills repos (and their own submodules, which can need
